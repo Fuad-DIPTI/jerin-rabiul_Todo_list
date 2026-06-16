@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Task Details
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h3>{{ task.title }}</h3>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Description:</strong><br>
+            {{ task.description|default:"No description available." }}
+        </p>
+
+        <p>
+            <strong>Priority:</strong>
+            {{ task.priority }}
+        </p>
+
+        <p>
+            <strong>Due Date:</strong>
+            {{ task.due_date }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+
+            {% if task.completed %}
+                <span class="badge bg-success">
+                    Completed
+                </span>
+            {% else %}
+                <span class="badge bg-warning text-dark">
+                    Pending
+                </span>
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Created At:</strong>
+            {{ task.created_at }}
+        </p>
+
+        <hr>
+
+        <a href="{% url 'update-task' task.id %}"
+           class="btn btn-warning">
+            Edit
+        </a>
+
+        <a href="{% url 'delete-task' task.id %}"
+           class="btn btn-danger">
+            Delete
+        </a>
+
+        <a href="{% url 'dashboard' %}"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}
