@@ -5,15 +5,16 @@
 <h2>Create Task</h2>
 
 <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
 
-{% csrf_token %}
+    <button class="btn btn-primary">
+        Save Task
+    </button>
 
-{{ form.as_p }}
-
-<button class="btn btn-primary">
-    Save Task
-</button>
-
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+        Back
+    </a>
 </form>
 
 {% endblock %}

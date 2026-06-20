@@ -2,20 +2,18 @@
 
 {% block content %}
 
-<h2>My Tasks</h2>
+<h2 class="mb-3">My Tasks</h2>
 
-<a href="{% url 'create-task' %}"
-   class="btn btn-success">
-   Add Task
+<a href="{% url 'create-task' %}" class="btn btn-success mb-3">
+    + Add Task
 </a>
 
-<input type="text"
-       class="form-control my-3"
-       placeholder="Search task...">
+<!-- SEARCH -->
+<input type="text" id="search" class="form-control mb-3" placeholder="Search task...">
 
-<table class="table table-bordered">
+<table class="table table-bordered table-hover">
 
-<thead>
+<thead class="table-dark">
 <tr>
     <th>Title</th>
     <th>Priority</th>
@@ -30,24 +28,39 @@
 
 <tr>
     <td>{{ task.title }}</td>
-    <td>{{ task.priority }}</td>
 
     <td>
+        <span class="badge bg-info text-dark">
+            {{ task.priority }}
+        </span>
+    </td>
+
+<td>
+    <a href="{% url 'toggle-status' task.id %}" style="text-decoration:none;">
         {% if task.completed %}
-            Completed
+            <span class="badge bg-success">Completed</span>
         {% else %}
-            Pending
+            <span class="badge bg-warning text-dark">Pending</span>
         {% endif %}
-    </td>
-
-    <td>
-        <a href="#">Edit</a> |
-        <a href="#">Delete</a>
-            <a href="{% url 'task-detail' task.id %}"
-       class="btn btn-info btn-sm">
-       View
     </a>
-    </td>
+</td>
+<td>
+    <a href="{% url 'task-detail' task.id %}" class="btn btn-info btn-sm">
+        View
+    </a>
+
+    <a href="{% url 'update-task' task.id %}" class="btn btn-warning btn-sm">
+        Edit
+    </a>
+
+    <a href="{% url 'delete-task' task.id %}" class="btn btn-danger btn-sm">
+        Delete
+    </a>
+{% comment %} 
+    <a href="{% url 'toggle-status' task.id %}" class="btn btn-success btn-sm">
+        Done
+    </a> {% endcomment %}
+</td>
 </tr>
 
 {% endfor %}
@@ -55,5 +68,15 @@
 </tbody>
 
 </table>
+
+<!-- LIVE SEARCH -->
+<script>
+document.getElementById("search").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+    document.querySelectorAll("tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
 
 {% endblock %}
